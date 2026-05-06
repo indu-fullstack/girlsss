@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ride History – GirlsRide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFD700;
+      --yellow-dark: #e6c200;
+      --yellow-soft: rgba(255,215,0,0.12);
+      --yellow-glow: rgba(255,215,0,0.35);
+      --black: #000000;
+      --black-soft: #0d0d0d;
+      --black-card: #111111;
+      --white: #FFFFFF;
+      --gray: #888;
+      --gray-light: #f5f5f5;
+      --green: #22c55e;
+      --red: #ef4444;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+      --transition: 0.28s cubic-bezier(.4,0,.2,1);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f7f7;
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    /* ── NAVBAR PLACEHOLDER ── */
+    #navbar-container {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      min-height: 64px;
+      background: var(--black);
+    }
+    .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #FFD700;
+}
+    .navbar-fallback {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* magic line */
+  align-items: center;
+  height: 64px;
+  padding: 0 2rem;
+  background: var(--black);
+}
+    .navbar-fallback .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: -0.5px;
+    }
+    .navbar-fallback .logo span { color: var(--white); }
+    
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: var(--black);
+      position: relative;
+      padding: 3.5rem 2rem 3rem;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 120%, rgba(255,215,0,0.18) 0%, transparent 70%),
+        repeating-linear-gradient(
+          110deg,
+          transparent,
+          transparent 38px,
+          rgba(255,215,0,0.04) 38px,
+          rgba(255,215,0,0.04) 39px
+        );
+      pointer-events: none;
+    }
+    .hero-icon {
+      width: 64px; height: 64px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 1.1rem;
+      box-shadow: 0 0 0 10px rgba(255,215,0,0.12);
+      animation: pulse-icon 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse-icon {
+      0%,100% { box-shadow: 0 0 0 10px rgba(255,215,0,0.12); }
+      50%      { box-shadow: 0 0 0 20px rgba(255,215,0,0.06); }
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p {
+      color: #aaa;
+      margin-top: 0.6rem;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 50px;
+      padding: 0.45rem 1.2rem;
+      color: var(--white);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .stat-chip i { color: var(--yellow); font-size: 0.8rem; }
+
+    /* ── CONTROLS BAR ── */
+    .controls-bar {
+      background: var(--white);
+      border-bottom: 1px solid #eee;
+      padding: 1.1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+    .search-wrap i {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.5rem;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      background: #fafafa;
+    }
+    .search-wrap input:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px var(--yellow-soft);
+      background: var(--white);
+    }
+    .ctrl-select {
+      padding: 0.65rem 1rem;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      background: #fafafa;
+      color: var(--black);
+      cursor: pointer;
+      transition: border-color var(--transition);
+      min-width: 140px;
+    }
+    .ctrl-select:focus { border-color: var(--yellow); }
+    .ctrl-date {
+      padding: 0.62rem 1rem;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      background: #fafafa;
+      color: var(--black);
+      cursor: pointer;
+      transition: border-color var(--transition);
+    }
+    .ctrl-date:focus { border-color: var(--yellow); }
+    .btn-export {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      background: var(--black);
+      color: var(--yellow);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+    .btn-export:hover { background: #1a1a1a; transform: translateY(-1px); }
+    .btn-export i { font-size: 0.85rem; }
+    .results-count {
+      font-size: 0.82rem;
+      color: var(--gray);
+      font-weight: 500;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main { max-width: 980px; margin: 0 auto; padding: 2rem 1.2rem 3rem; }
+
+    /* ── RIDE CARD ── */
+    .rides-grid { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .ride-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--yellow);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      animation: fadeUp 0.4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .ride-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.4rem 0.7rem;
+      border-bottom: 1px solid #f0f0f0;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .card-header-left {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .avatar {
+      width: 42px; height: 42px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+    .passenger-info h3 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.2;
+    }
+    .passenger-info p {
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-top: 1px;
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .status-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.8;
+    }
+    .status-completed { background: #dcfce7; color: #15803d; }
+    .status-cancelled { background: #fee2e2; color: #b91c1c; }
+    .status-ongoing {
+      background: rgba(255,215,0,0.18);
+      color: #a07800;
+      animation: blink-ongoing 1.8s ease-in-out infinite;
+    }
+    @keyframes blink-ongoing {
+      0%,100% { opacity: 1; } 50% { opacity: 0.65; }
+    }
+
+    .card-body {
+      padding: 1rem 1.4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem 1.5rem;
+    }
+    .info-row {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+    }
+    .info-row .icon-wrap {
+      width: 30px; height: 30px;
+      background: var(--yellow-soft);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      color: #a07800;
+      margin-top: 1px;
+    }
+    .info-row .info-text label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .info-row .info-text span {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.35;
+    }
+
+    .route-section {
+      grid-column: 1 / -1;
+      background: #fafafa;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      position: relative;
+    }
+    .route-col { flex: 1; }
+    .route-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #aaa;
+      margin-bottom: 3px;
+    }
+    .route-place {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--black);
+    }
+    .route-arrow {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      flex-shrink: 0;
+    }
+    .route-arrow span {
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+    .route-arrow i { color: var(--yellow); font-size: 1.1rem; }
+
+    .card-footer {
+      padding: 0.65rem 1.4rem;
+      background: #fafafa;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-meta {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; color: #888;
+    }
+    .footer-meta i { color: var(--yellow-dark); font-size: 0.75rem; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      display: none;
+    }
+    .empty-state svg { width: 140px; height: 140px; opacity: 0.85; }
+    .empty-state h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #444;
+      margin-top: 1.2rem;
+    }
+    .empty-state p { color: #aaa; margin-top: 0.4rem; font-size: 0.92rem; }
+
+    /* ── LOAD MORE ── */
+    .load-more-wrap { text-align: center; margin-top: 1.8rem; }
+    .btn-load-more {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 0.75rem 2rem;
+      background: var(--black);
+      color: var(--yellow);
+      border: none;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+    .btn-load-more:hover {
+      background: #1a1a1a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+    }
+    .btn-load-more:disabled {
+      opacity: 0.4; cursor: not-allowed; transform: none;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    footer .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--yellow);
+      margin-bottom: 0.5rem;
+    }
+    footer .footer-logo span { color: var(--white); }
+    footer p { color: #666; font-size: 0.82rem; margin-top: 0.4rem; }
+    footer .footer-links {
+      margin-top: 0.8rem;
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    }
+    footer .footer-links a {
+      color: #888; text-decoration: none; font-size: 0.82rem;
+      transition: color var(--transition);
+    }
+    footer .footer-links a:hover { color: var(--yellow); }
+    footer .footer-bottom {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #1e1e1e;
+      color: #444; font-size: 0.78rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .controls-bar { flex-direction: column; align-items: stretch; }
+      .results-count { margin-left: 0; }
+      .card-body { grid-template-columns: 1fr; }
+      .hero-stats { gap: 0.75rem; }
+      .stat-chip { font-size: 0.78rem; }
+    }
+    @media (max-width: 480px) {
+      .card-footer { gap: 0.75rem; }
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 0.8rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      z-index: 9999;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR (loaded dynamically) -->
+<div class="navbar-fallback">
+
+  <!-- LEFT -->
+  <div class="logo">Girls<span>Ride</span></div>
+
+  <!-- CENTER -->
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="vehicles.html">Vehicles</a></li>
+    <li><a href="booking.html">Blog</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <!-- RIGHT -->
+  <div></div>
+
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-icon"><i class="fas fa-route"></i></div>
+  <h1>Your <span>Ride History</span></h1>
+  <p>Track all your previous rides easily</p>
+  <div class="hero-stats">
+    <div class="stat-chip"><i class="fas fa-check-circle"></i> <span id="stat-completed">0</span> Completed</div>
+    <div class="stat-chip"><i class="fas fa-circle"></i> <span id="stat-ongoing">0</span> Ongoing</div>
+    <div class="stat-chip"><i class="fas fa-times-circle"></i> <span id="stat-cancelled">0</span> Cancelled</div>
+    <div class="stat-chip"><i class="fas fa-calendar-alt"></i> <span id="stat-total">0</span> Total Rides</div>
+  </div>
+</section>
+
+<!-- CONTROLS BAR -->
+<div class="controls-bar">
+  <div class="search-wrap">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="Search by name or location…"/>
+  </div>
+  <input type="date" class="ctrl-date" id="filterDate" title="Filter by date"/>
+  <select class="ctrl-select" id="filterStatus">
+    <option value="">All Status</option>
+    <option value="Completed">Completed</option>
+    <option value="Ongoing">Ongoing</option>
+    <option value="Cancelled">Cancelled</option>
+  </select>
+  <select class="ctrl-select" id="sortOrder">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+  </select>
+  <button class="btn-export" onclick="exportPDF()">
+    <i class="fas fa-file-download"></i> Download PDF
+  </button>
+  <span class="results-count" id="resultsCount"></span>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="rides-grid" id="ridesGrid"></div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="95" fill="#FFF9E0" stroke="#FFD700" stroke-width="3"/>
+      <rect x="55" y="80" width="90" height="60" rx="10" fill="#FFD700" opacity="0.25"/>
+      <path d="M65 90 Q100 60 135 90" stroke="#FFD700" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="75" cy="148" r="12" fill="#ccc"/>
+      <circle cx="125" cy="148" r="12" fill="#ccc"/>
+      <rect x="62" y="100" width="76" height="38" rx="6" fill="#fff" stroke="#FFD700" stroke-width="2"/>
+      <line x1="75" y1="112" x2="125" y2="112" stroke="#ddd" stroke-width="3" stroke-linecap="round"/>
+      <line x1="75" y1="122" x2="110" y2="122" stroke="#ddd" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h2>No rides found</h2>
+    <p>We couldn't find any rides matching your search. Try adjusting filters.</p>
+  </div>
+
+  <!-- LOAD MORE -->
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+    <button class="btn-load-more" id="loadMoreBtn" onclick="loadMore()">
+      <i class="fas fa-chevron-down"></i> Load More Rides
+    </button>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Girls<span>Ride</span></div>
+  <p>Safe, reliable campus rides for women</p>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Safety</a>
+    <a href="#">Help</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+  <div class="footer-bottom">© 2025 GirlsRide. All rights reserved.</div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Done!</span></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, query, where, getDocs }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ───── Firebase Config ───── */
+const firebaseConfig = {
+  apiKey: "AIzaSyC_wDvkQHALNahFKT05zBNHdHNms4ddH54",
+  authDomain: "girlsride-bbdcb.firebaseapp.com",
+  projectId: "girlsride-bbdcb",
+  storageBucket: "girlsride-bbdcb.firebasestorage.app",
+  messagingSenderId: "368019274991",
+  appId: "1:368019274991:web:bb21d459f6444ea04c6f1a",
+  measurementId: "G-C1N1G1GQSN"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ───── GET LOGGED IN USER ───── */
+const LOGGED_IN_EMAIL = localStorage.getItem("studentEmail");
+
+/* 🔥 FIX: safety check */
+if (!LOGGED_IN_EMAIL) {
+  alert("User not logged in");
+  window.location.href = "login.html";
+}
+
+/* ───── STATE ───── */
+let userRides = [];
+let filtered = [];
+let currentPage = 1;
+const PAGE_SIZE = 5;
+
+/* ───── LOAD FIRESTORE DATA ───── */
+async function loadRides() {
+
+  console.log("Logged email:", LOGGED_IN_EMAIL);
+
+  const q = query(
+    collection(db, "bookings"),
+    where("studentEmail", "==", LOGGED_IN_EMAIL)   // 🔥 MUST MATCH FIRESTORE FIELD
+  );
+
+  const snap = await getDocs(q);
+
+  userRides = snap.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+
+  applyFilters();
+  updateStats();
+}
+
+/* ───── STATS ───── */
+function updateStats() {
+  document.getElementById('stat-completed').textContent =
+    userRides.filter(r => r.status === "Completed").length;
+
+  document.getElementById('stat-ongoing').textContent =
+    userRides.filter(r => r.status === "Ongoing").length;
+
+  document.getElementById('stat-cancelled').textContent =
+    userRides.filter(r => r.status === "Cancelled").length;
+
+  document.getElementById('stat-total').textContent =
+    userRides.length;
+}
+
+/* ───── FILTER + SORT ───── */
+window.applyFilters = function () {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const dateVal = document.getElementById('filterDate').value;
+  const status = document.getElementById('filterStatus').value;
+  const sort = document.getElementById('sortOrder').value;
+
+  filtered = userRides.filter(r => {
+    return (
+      (!search ||
+        r.studentName?.toLowerCase().includes(search) ||
+        r.from?.toLowerCase().includes(search) ||
+        r.to?.toLowerCase().includes(search)
+      ) &&
+      (!dateVal || r.date === dateVal) &&
+      (!status || r.status === status)
+    );
+  });
+
+  filtered.sort((a, b) => {
+    const da = new Date(a.date + " " + a.time);
+    const db = new Date(b.date + " " + b.time);
+    return sort === "newest" ? db - da : da - db;
+  });
+
+  currentPage = 1;
+  render();
+};
+
+/* ───── RENDER ───── */
+function render() {
+  const grid = document.getElementById("ridesGrid");
+  const empty = document.getElementById("emptyState");
+
+  const visible = filtered.slice(0, currentPage * PAGE_SIZE);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "";
+    empty.style.display = "block";
+    return;
+  }
+
+  empty.style.display = "none";
+
+  grid.innerHTML = visible.map(buildCard).join("");
+}
+
+/* ───── CARD UI ───── */
+function buildCard(r) {
+  const initials = (r.studentName || "")
+    .split(" ")
+    .map(n => n[0])
+    .join("")
+    .toUpperCase();
+
+  return `
+    <div class="ride-card">
+      <div class="card-header">
+        <div class="avatar">${initials}</div>
+        <div>
+          <h3>${r.studentName}</h3>
+          <p>${r.studentId} • Room ${r.roomNumber}</p>
+        </div>
+        <span class="status-badge">${r.status}</span>
+      </div>
+
+      <div class="card-body">
+        <p><b>From:</b> ${r.fromLocation}</p>
+        <p><b>To:</b> ${r.toLocation}</p>
+        <p><b>Date:</b> ${r.bookingDate}</p>
+        <p><b>Time:</b> ${r.bookingTime}</p>
+      </div>
+    </div>
+  `;
+}
+
+/* ───── EVENTS ───── */
+document.getElementById("searchInput").addEventListener("input", applyFilters);
+document.getElementById("filterDate").addEventListener("input", applyFilters);
+document.getElementById("filterStatus").addEventListener("input", applyFilters);
+document.getElementById("sortOrder").addEventListener("input", applyFilters);
+
+/* ───── INIT ───── */
+loadRides();
+
+</script>
+</body>
+</html>

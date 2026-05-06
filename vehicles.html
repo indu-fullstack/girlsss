@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GirlsRide – Available Vehicles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFD700;
+      --yellow-dark: #E6C200;
+      --yellow-light: #FFF8CC;
+      --black: #0A0A0A;
+      --black-mid: #1A1A1A;
+      --gray-soft: #F5F5F5;
+      --gray-mid: #E0E0E0;
+      --gray-text: #666666;
+      --white: #FFFFFF;
+      --green: #22C55E;
+      --green-bg: #DCFCE7;
+      --red-bg: #FEE2E2;
+      --red: #EF4444;
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 12px 40px rgba(0,0,0,0.15);
+      --radius: 16px;
+      --transition: 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FAFAFA;
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--yellow);
+      padding: 0 40px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 6px;
+      padding: 2px 7px;
+      line-height: 1.4;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.92rem;
+      color: var(--black-mid);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: background 0.18s, color 0.18s;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    /* LOGIN BUTTON */
+.btn-nav-outline {
+  background: transparent;
+  border: 1.5px solid var(--yellow);
+  color: var(--black);
+  padding: 0.42rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none; /* 🔥 removes underline */
+}
+
+.btn-nav-outline:hover {
+  background: var(--yellow); /* ✅ hover bg */
+  color: #000; /* ✅ black text */
+  box-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+    /* REGISTER BUTTON */
+.btn-nav-filled {
+  background: transparent; /* ❌ remove default yellow */
+  border: 1.5px solid var(--yellow);
+  color: var(--black);
+  padding: 0.42rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn-nav-filled:hover {
+  background: var(--yellow); /* ✅ hover yellow */
+  color: #000; /* ✅ black text */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(255,215,0,0.3);
+}
+    /* ─── HERO HEADER ─── */
+    .page-header {
+      background: var(--white);
+      padding: 56px 40px 44px;
+      text-align: center;
+      border-bottom: 1px solid var(--gray-mid);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--yellow), #FFF176, var(--yellow));
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--yellow-light);
+      border: 1.5px solid var(--yellow);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #7A6200;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .header-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      animation: pulse-dot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.75); }
+    }
+
+    .page-header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+      line-height: 1.1;
+    }
+
+    .page-header h1 em {
+      font-style: normal;
+      position: relative;
+      display: inline-block;
+    }
+
+    .page-header h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 6px;
+      background: var(--yellow);
+      z-index: -1;
+      border-radius: 3px;
+    }
+
+    .page-header p {
+      font-size: 1.05rem;
+      color: var(--gray-text);
+      font-weight: 400;
+      max-width: 400px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ─── FILTER BAR ─── */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-mid);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1.5px solid var(--gray-mid);
+      background: var(--white);
+      color: var(--gray-text);
+      padding: 7px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--black);
+    }
+
+    .vehicle-count {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      font-weight: 500;
+    }
+
+    .vehicle-count strong {
+      color: var(--black);
+      font-weight: 700;
+    }
+
+    /* ─── CARDS GRID ─── */
+    .vehicles-section {
+      padding: 40px 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .vehicles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* ─── VEHICLE CARD ─── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* top accent strip */
+    .card-strip {
+      height: 5px;
+      background: linear-gradient(90deg, var(--yellow), #FFF176);
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 22px 22px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* Top row: icon + type + badge */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .vehicle-icon-wrap {
+      width: 52px; height: 52px;
+      background: var(--yellow-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vehicle-icon-wrap svg {
+      width: 26px; height: 26px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .status-badge.available {
+      background: var(--green-bg);
+      color: #15803D;
+    }
+
+    .status-badge.busy {
+      background: var(--red-bg);
+      color: #B91C1C;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .status-badge.available .status-dot { background: var(--green); }
+    .status-badge.busy .status-dot { background: var(--red); }
+
+    /* Vehicle type label */
+    .vehicle-type {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .vehicle-sub {
+      font-size: 0.78rem;
+      color: var(--gray-text);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    /* Divider */
+    .card-divider {
+      height: 1px;
+      background: var(--gray-mid);
+      margin: 16px 0;
+    }
+
+    /* Info rows */
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .info-row:last-of-type { margin-bottom: 0; }
+
+    .info-icon {
+      width: 32px; height: 32px;
+      background: var(--gray-soft);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-icon svg { width: 15px; height: 15px; }
+
+    .info-label {
+      font-size: 0.72rem;
+      color: var(--gray-text);
+      font-weight: 500;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 0.9rem;
+      color: var(--black);
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    /* Button */
+    .card-footer {
+      padding: 0 22px 20px;
+    }
+
+    .btn-book {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.22s, color 0.22s, border-color 0.22s, transform 0.18s;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-book.available {
+      background: var(--yellow);
+      color: var(--black);
+      border-color: var(--yellow);
+    }
+
+    .btn-book.available:hover {
+      background: var(--black);
+      color: var(--yellow);
+      border-color: var(--black);
+      transform: scale(1.01);
+    }
+
+    .btn-book.unavailable {
+      background: var(--gray-soft);
+      color: #AAAAAA;
+      border-color: var(--gray-mid);
+      cursor: not-allowed;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .vehicles-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 580px) {
+      nav { padding: 0 20px; }
+      .page-header { padding: 40px 20px 32px; }
+      .filter-bar { padding: 16px 20px; }
+      .vehicles-section { padding: 24px 20px 48px; }
+      .vehicles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <a class="nav-logo" href="#">
+     <div class="logo">Girls<span>Ride</span></div>
+  </a>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="vehicles.html">Vehicles</a>
+    <a href="booking.html">Blog</a>
+    <a href="history.html">History</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="nav-actions">
+    <a class="btn-nav-outline"s href="login.html">Login</a>
+    <a class="btn-nav-filled" href="register.html">Register</a>
+  </div>
+</nav>
+
+<!-- ─── PAGE HEADER ─── -->
+<div class="page-header">
+  <div class="header-badge">Live availability</div>
+  <h1>Available <em>Vehicles</em></h1>
+  <p>Choose your ride for a safe &amp; comfortable journey</p>
+</div>
+
+<!-- ─── FILTER BAR ─── -->
+<div class="filter-bar">
+  <div class="filter-tabs">
+    <button class="filter-tab active">All</button>
+    <button class="filter-tab">Auto</button>
+    <button class="filter-tab">Scooty</button>
+    <button class="filter-tab">Available</button>
+  </div>
+  <div class="vehicle-count"><strong>6 vehicles</strong> found near you</div>
+</div>
+
+<!-- ─── VEHICLE CARDS ─── -->
+<main class="vehicles-section">
+  <div class="vehicles-grid">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="vehicle-icon-wrap">
+            <!-- Auto icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 10L5.5 4H18.5L21 10" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+              <rect x="2" y="10" width="20" height="8" rx="2" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="7" cy="19" r="2" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="17" cy="19" r="2" stroke="#7A6200" stroke-width="1.7"/>
+              <path d="M9 19H15" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="status-badge available"><span class="status-dot"></span> Available</span>
+        </div>
+        <div class="vehicle-type">Auto Rickshaw</div>
+        <div class="vehicle-sub">3-Seater · CNG</div>
+        <div class="card-divider"></div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Driver</div>
+            <div class="info-value">Ananya Sharma</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><path d="M6.6 10.8a15.8 15.8 0 006.6 6.6l2.2-2.2a1 1 0 011.05-.24 11.4 11.4 0 003.55.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.55 1 1 0 01-.25 1.05l-2.25 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+91 98765 43210</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-book available" onclick="location.href='book.html'">
+  Book Now →
+</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="vehicle-icon-wrap">
+            <!-- Scooty icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5.5" cy="17.5" r="2.5" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="18.5" cy="17.5" r="2.5" stroke="#7A6200" stroke-width="1.7"/>
+              <path d="M8 17.5H16M14 17.5L11 10H8L6 13.5" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 10h3l1.5 4" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="16" cy="8" r="1.5" stroke="#7A6200" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="status-badge busy"><span class="status-dot"></span> Busy</span>
+        </div>
+        <div class="vehicle-type">Scooty</div>
+        <div class="vehicle-sub">2-Wheeler · Electric</div>
+        <div class="card-divider"></div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Driver</div>
+            <div class="info-value">Priya Mehra</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><path d="M6.6 10.8a15.8 15.8 0 006.6 6.6l2.2-2.2a1 1 0 011.05-.24 11.4 11.4 0 003.55.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.55 1 1 0 01-.25 1.05l-2.25 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+91 91234 56789</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-book unavailable" disabled>Unavailable</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="vehicle-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 10L5.5 4H18.5L21 10" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+              <rect x="2" y="10" width="20" height="8" rx="2" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="7" cy="19" r="2" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="17" cy="19" r="2" stroke="#7A6200" stroke-width="1.7"/>
+              <path d="M9 19H15" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="status-badge available"><span class="status-dot"></span> Available</span>
+        </div>
+        <div class="vehicle-type">Auto Rickshaw</div>
+        <div class="vehicle-sub">3-Seater · Petrol</div>
+        <div class="card-divider"></div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Driver</div>
+            <div class="info-value">Kavitha Reddy</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><path d="M6.6 10.8a15.8 15.8 0 006.6 6.6l2.2-2.2a1 1 0 011.05-.24 11.4 11.4 0 003.55.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.55 1 1 0 01-.25 1.05l-2.25 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+91 87654 32109</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-book available" onclick="location.href='book.html'">
+  Book Now →
+</button>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="vehicle-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5.5" cy="17.5" r="2.5" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="18.5" cy="17.5" r="2.5" stroke="#7A6200" stroke-width="1.7"/>
+              <path d="M8 17.5H16M14 17.5L11 10H8L6 13.5" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 10h3l1.5 4" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="16" cy="8" r="1.5" stroke="#7A6200" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="status-badge available"><span class="status-dot"></span> Available</span>
+        </div>
+        <div class="vehicle-type">Scooty</div>
+        <div class="vehicle-sub">2-Wheeler · Petrol</div>
+        <div class="card-divider"></div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Driver</div>
+            <div class="info-value">Sneha Joshi</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><path d="M6.6 10.8a15.8 15.8 0 006.6 6.6l2.2-2.2a1 1 0 011.05-.24 11.4 11.4 0 003.55.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.55 1 1 0 01-.25 1.05l-2.25 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+91 76543 21098</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+       <button class="btn-book available" onclick="location.href='book.html'">
+  Book Now →
+</button>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="vehicle-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 10L5.5 4H18.5L21 10" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+              <rect x="2" y="10" width="20" height="8" rx="2" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="7" cy="19" r="2" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="17" cy="19" r="2" stroke="#7A6200" stroke-width="1.7"/>
+              <path d="M9 19H15" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="status-badge busy"><span class="status-dot"></span> Busy</span>
+        </div>
+        <div class="vehicle-type">Auto Rickshaw</div>
+        <div class="vehicle-sub">3-Seater · CNG</div>
+        <div class="card-divider"></div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Driver</div>
+            <div class="info-value">Divya Nair</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><path d="M6.6 10.8a15.8 15.8 0 006.6 6.6l2.2-2.2a1 1 0 011.05-.24 11.4 11.4 0 003.55.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.55 1 1 0 01-.25 1.05l-2.25 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+91 65432 10987</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button class="btn-book unavailable" disabled>Unavailable</button>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card">
+      <div class="card-strip"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="vehicle-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="5.5" cy="17.5" r="2.5" stroke="#7A6200" stroke-width="1.7"/>
+              <circle cx="18.5" cy="17.5" r="2.5" stroke="#7A6200" stroke-width="1.7"/>
+              <path d="M8 17.5H16M14 17.5L11 10H8L6 13.5" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 10h3l1.5 4" stroke="#7A6200" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="16" cy="8" r="1.5" stroke="#7A6200" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="status-badge available"><span class="status-dot"></span> Available</span>
+        </div>
+        <div class="vehicle-type">Scooty</div>
+        <div class="vehicle-sub">2-Wheeler · Electric</div>
+        <div class="card-divider"></div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.866 3.134-7 7-7s7 3.134 7 7"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Driver</div>
+            <div class="info-value">Ritu Patel</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round"><path d="M6.6 10.8a15.8 15.8 0 006.6 6.6l2.2-2.2a1 1 0 011.05-.24 11.4 11.4 0 003.55.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.6 3.55 1 1 0 01-.25 1.05l-2.25 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">+91 54321 09876</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+       <button class="btn-book available" onclick="location.href='book.html'">
+  Book Now →
+</button>
+      </div>
+    </div>
+
+  </div><!-- /vehicles-grid -->
+</main>
+
+</body>
+</html>

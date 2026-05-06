@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GirlsRide – Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow: #FFD700;
+      --yellow-glow: rgba(255, 215, 0, 0.25);
+      --yellow-soft: rgba(255, 215, 0, 0.08);
+      --black: #000000;
+      --black-soft: #0a0a0a;
+      --black-card: #111111;
+      --black-border: #1e1e1e;
+      --white: #FFFFFF;
+      --white-muted: rgba(255,255,255,0.6);
+      --white-dim: rgba(255,255,255,0.08);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       NAVBAR — identical to homepage
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 68px;
+      background: rgba(0,0,0,0.92);
+      border-bottom: 1px solid var(--black-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .navbar-logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: var(--yellow);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .navbar-logo span { color: var(--white); }
+
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .navbar-menu a {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .navbar-menu a:hover,
+    .navbar-menu a.active {
+      color: var(--yellow);
+      background: var(--yellow-soft);
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-login {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--yellow);
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      padding: 9px 22px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+       .btn-login:hover {
+  background: var(--yellow); /* ✅ yellow on hover */
+  color: var(--black); /* ✅ text black */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255,215,0,0.4);
+}
+
+   
+   .btn-register {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--yellow); 
+  background: transparent; 
+  border: 1.5px solid rgba(255,255,255,0.25);
+  padding: 9px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+    .btn-register:hover {
+  background: var(--yellow); /* ✅ yellow on hover */
+  color: var(--black); /* ✅ text black */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255,215,0,0.4);
+}
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 24px 80px;
+      position: relative;
+      overflow: hidden;
+      background: var(--black-soft);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -140px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255,215,0,0.13) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      border: 1px solid rgba(255,215,0,0.35);
+      padding: 5px 16px;
+      border-radius: 40px;
+      margin-bottom: 28px;
+      background: rgba(255,215,0,0.07);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(62px, 10vw, 110px);
+      letter-spacing: 4px;
+      line-height: 1;
+      color: var(--white);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero-title span { color: var(--yellow); }
+
+    .hero-subtitle {
+      margin-top: 20px;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--white-muted);
+      max-width: 520px;
+      line-height: 1.65;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 40px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .hero-dots span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--white-dim);
+    }
+
+    .hero-dots span:nth-child(2) { background: var(--yellow); width: 26px; border-radius: 4px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       CATEGORY FILTER
+    ============================================================ */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 48px 24px 0;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 9px 22px;
+      border-radius: 40px;
+      border: 1.5px solid var(--black-border);
+      background: transparent;
+      color: rgba(255,255,255,0.55);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(255,215,0,0.4);
+      color: var(--yellow);
+    }
+
+    .filter-btn.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--black);
+    }
+
+    /* ============================================================
+       FEATURED POST
+    ============================================================ */
+    .section-label {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 48px;
+    }
+
+    .featured-section {
+      padding: 72px 48px 0;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .featured-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(255,215,0,0.1);
+    }
+
+    .featured-img {
+      position: relative;
+      overflow: hidden;
+      min-height: 380px;
+    }
+
+    .featured-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .featured-card:hover .featured-img img { transform: scale(1.04); }
+
+    .featured-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(0,0,0,0.2), transparent);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 20px; left: 20px;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+
+    .featured-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 52px 52px;
+      gap: 18px;
+    }
+
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--white-muted);
+    }
+
+    .featured-meta .cat-tag {
+      background: var(--yellow-soft);
+      border: 1px solid rgba(255,215,0,0.25);
+      color: var(--yellow);
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .featured-content h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      letter-spacing: 1px;
+      line-height: 1.1;
+      color: var(--white);
+    }
+
+    .featured-content p {
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--white-muted);
+      max-width: 420px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--black);
+      background: var(--yellow);
+      border: none;
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      align-self: flex-start;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background: #ffe033;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255,215,0,0.4);
+    }
+
+    .btn-primary svg { transition: transform 0.2s; }
+    .btn-primary:hover svg { transform: translateX(3px); }
+
+    /* ============================================================
+       BLOG GRID
+    ============================================================ */
+    .blog-section {
+      padding: 72px 48px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .blog-card {
+      background: var(--black-card);
+      border: 1px solid var(--black-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 50px rgba(255,215,0,0.09), 0 4px 16px rgba(0,0,0,0.5);
+      border-color: rgba(255,215,0,0.2);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .blog-card:hover .card-img-wrap img { transform: scale(1.06); }
+
+    .card-cat {
+      position: absolute;
+      top: 14px; left: 14px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .card-body {
+      padding: 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-meta {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.38);
+      display: flex;
+      gap: 12px;
+    }
+
+    .card-body h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      color: var(--white);
+    }
+
+    .card-body p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.5);
+      flex: 1;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--yellow);
+      text-decoration: none;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      transition: gap 0.2s;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+    }
+
+    .btn-ghost:hover { gap: 10px; }
+
+    /* ============================================================
+       STATS SECTION
+    ============================================================ */
+    .stats-section {
+      background: var(--black-soft);
+      border-top: 1px solid var(--black-border);
+      border-bottom: 1px solid var(--black-border);
+      padding: 72px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(255,215,0,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .stat-item {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 72px);
+      letter-spacing: 2px;
+      color: var(--yellow);
+      line-height: 1;
+      text-shadow: 0 0 40px rgba(255,215,0,0.4);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--white-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 70px;
+      background: var(--black-border);
+    }
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    .newsletter-section {
+      padding: 90px 24px;
+      text-align: center;
+      background: var(--black);
+    }
+
+    .newsletter-section .section-title { margin-bottom: 10px; }
+
+    .newsletter-sub {
+      font-size: 15px;
+      color: var(--white-muted);
+      margin-bottom: 36px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1.5px solid var(--black-border);
+      transition: border-color 0.25s;
+    }
+
+    .newsletter-form:focus-within { border-color: rgba(255,215,0,0.5); }
+
+    .newsletter-input {
+      flex: 1;
+      background: var(--black-card);
+      border: none;
+      outline: none;
+      padding: 14px 18px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    .newsletter-input::placeholder { color: rgba(255,255,255,0.28); }
+
+    .newsletter-btn {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .newsletter-btn:hover { background: #ffe033; }
+
+    /* ============================================================
+       CTA SECTION
+    ============================================================ */
+    .cta-section {
+      background: var(--yellow);
+      padding: 90px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: rgba(0,0,0,0.06);
+      border-radius: 50%;
+    }
+
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 240px; height: 240px;
+      background: rgba(0,0,0,0.05);
+      border-radius: 50%;
+    }
+
+    .cta-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.55);
+      margin-bottom: 14px;
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 8vw, 86px);
+      letter-spacing: 3px;
+      color: var(--black);
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 36px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--yellow);
+      background: var(--black);
+      border: none;
+      padding: 16px 38px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.4px;
+    }
+
+    .cta-section .btn-dark:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    /* ============================================================
+       FOOTER — identical to homepage
+    ============================================================ */
+    .footer {
+      background: var(--black-soft);
+      border-top: 1px solid var(--black-border);
+      padding: 64px 48px 36px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 52px;
+    }
+
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 2px;
+      color: var(--yellow);
+    }
+
+    .footer-logo span { color: var(--white); }
+
+    .footer-brand p {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.45);
+      max-width: 230px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--black-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .social-icon:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      background: var(--yellow-soft);
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+
+    .footer-col ul a {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--yellow); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--black-border);
+      padding-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-bottom p {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.28);
+    }
+
+    .footer-bottom-links { display: flex; gap: 20px; }
+
+    .footer-bottom-links a {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.28);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--yellow); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-img { min-height: 280px; }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .stat-divider { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 0 20px; }
+      .navbar-menu, .navbar-actions { display: none; }
+      .hamburger { display: flex; }
+
+      .featured-section, .blog-section { padding: 52px 20px; }
+      .featured-content { padding: 36px 28px; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer { padding: 48px 20px 28px; }
+      .stats-section { padding: 60px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .newsletter-form { flex-direction: column; border-radius: var(--radius-sm); }
+      .newsletter-btn { border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+      .stats-inner { flex-direction: column; gap: 36px; }
+    }
+
+    /* Scroll fade-in utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">Girls<span>Ride</span></a>
+    <ul class="navbar-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="vehicles.html">Vehicles</a></li>
+      <li><a href="booking.html">Blog</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="register.html" class="btn-register">Register</a>
+    </div>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-tag">✦ Women First · Always Safe</div>
+    <h1 class="hero-title">GirlsRide <span>Blog</span></h1>
+    <p class="hero-subtitle">Smart travel, safety tips, and stories for confident women riders</p>
+    <div class="hero-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CATEGORY FILTER
+  ============================================================ -->
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="safety">Safety</button>
+    <button class="filter-btn" data-filter="travel">Travel</button>
+    <button class="filter-btn" data-filter="ev">EV</button>
+    <button class="filter-btn" data-filter="tips">Tips</button>
+  </div>
+
+  <!-- ============================================================
+       FEATURED POST
+  ============================================================ -->
+  <section class="featured-section reveal">
+    <div class="section-label">✦ Featured Story</div>
+    <div class="section-title">Editor's Pick</div>
+    <div class="featured-card">
+      <div class="featured-img">
+        <img src="https://i.pinimg.com/736x/a3/94/e1/a394e1c9d9ff40bce692ee4d85abef0c.jpg" alt="Safe Rides Feature"/>
+        <div class="featured-img-overlay"></div>
+        <div class="featured-badge">Featured</div>
+      </div>
+      <div class="featured-content">
+        <div class="featured-meta">
+          <span class="cat-tag">Safety</span>
+          <span>April 10, 2026</span>
+          <span>· 6 min read</span>
+        </div>
+        <h2>How GirlsRide Keeps Every Ride Safe</h2>
+        <p>From real-time tracking and verified drivers to our 24/7 emergency response team — discover the powerful layers of protection we've built exclusively for women on the move.</p>
+        <a href="#" class="btn-primary">
+          Read Full Article
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BLOG GRID
+  ============================================================ -->
+  <section class="blog-section">
+    <div class="section-label reveal">✦ Latest Articles</div>
+    <div class="section-title reveal">Stories &amp; Guides</div>
+
+    <div class="blog-grid">
+
+      <!-- Card 1 -->
+      <article class="blog-card reveal" data-cat="safety">
+        <div class="card-img-wrap">
+          <img src="https://i.pinimg.com/1200x/61/20/0c/61200c66c482f3e3e90015d2859db327.jpg" alt="Safety Tips"/>
+          <span class="card-cat">Safety</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>Mar 28, 2026</span><span>5 min read</span></div>
+          <h3>Top 10 Safety Tips for Women Ride</h3>
+          <p>Essential practices every woman should know before booking a ride — from sharing your trip to recognising a verified driver.</p>
+          <a href="#" class="btn-ghost">Read More →</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="blog-card reveal" data-cat="travel">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1543168256-418811576931?w=600&auto=format&fit=crop" alt="Night Travel"/>
+          <span class="card-cat">Travel</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>Apr 2, 2026</span><span>4 min read</span></div>
+          <h3>Night Travel Made Safe and Easy</h3>
+          <p>Heading out after dark? Our guide covers the smartest strategies for confident, comfortable late-night journeys.</p>
+          <a href="#" class="btn-ghost">Read More →</a>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="blog-card reveal" data-cat="ev">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&auto=format&fit=crop" alt="EV Rides"/>
+          <span class="card-cat">EV</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>Mar 20, 2026</span><span>3 min read</span></div>
+          <h3>Eco-Friendly Rides for a Better Future</h3>
+          <p>GirlsRide's electric fleet is growing fast. Here's how every trip you take reduces your carbon footprint.</p>
+          <a href="#" class="btn-ghost">Read More →</a>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="blog-card reveal" data-cat="tips">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&auto=format&fit=crop" alt="Travel Alone"/>
+          <span class="card-cat">Tips</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>Apr 6, 2026</span><span>7 min read</span></div>
+          <h3>How to Travel Alone with Confidence</h3>
+          <p>Solo doesn't mean unsafe. Discover how thousands of women use GirlsRide to explore cities on their own terms.</p>
+          <a href="#" class="btn-ghost">Read More →</a>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="blog-card reveal" data-cat="safety">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=600&auto=format&fit=crop" alt="SOS Feature"/>
+          <span class="card-cat">Safety</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>Apr 8, 2026</span><span>4 min read</span></div>
+          <h3>Meet the In-App SOS Button</h3>
+          <p>Our one-tap emergency feature connects you to live response agents in under 30 seconds — anytime, anywhere.</p>
+          <a href="#" class="btn-ghost">Read More →</a>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="blog-card reveal" data-cat="travel">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=600&auto=format&fit=crop" alt="City Rides"/>
+          <span class="card-cat">Travel</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>Mar 15, 2026</span><span>5 min read</span></div>
+          <h3>Best Cities to Explore with GirlsRide</h3>
+          <p>From bustling metros to quieter gems — a curated city guide designed around women travellers seeking freedom.</p>
+          <a href="#" class="btn-ghost">Read More →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS
+  ============================================================ -->
+  <section class="stats-section">
+    <div class="stats-inner reveal">
+      <div class="stat-item">
+        <div class="stat-number">2M+</div>
+        <div class="stat-label">Safe Rides Completed</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number">4.9★</div>
+        <div class="stat-label">Average App Rating</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER
+  ============================================================ -->
+  <section class="newsletter-section">
+    <div class="section-label reveal">✦ Newsletter</div>
+    <div class="section-title reveal">Stay Updated</div>
+    <p class="newsletter-sub reveal">Get the latest safety tips, travel stories, and platform updates — straight to your inbox.</p>
+    <div class="newsletter-form reveal">
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA
+  ============================================================ -->
+  <section class="cta-section">
+    <div class="cta-eyebrow">Join 2 Million+ Riders Today</div>
+    <div class="cta-title">Ready to Ride Safe?</div>
+    <a href="book.html" class="btn-dark">
+      Book Now
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Girls<span>Ride</span></div>
+        <p>Safe, comfortable, and empowering rides designed exclusively for women — available 24/7 across 50+ cities.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Twitter">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012 8v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Vehicles</a></li>
+          <li><a href="#">Booking</a></li>
+          <li><a href="#">History</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Partners</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Centre</a></li>
+          <li><a href="#">Safety Centre</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 GirlsRide. All rights reserved. Empowering women on every journey.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JS — filter + scroll reveal
+  ============================================================ -->
+  <script>
+    // Category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.blog-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.cat === filter;
+          card.style.transition = 'opacity 0.3s, transform 0.3s';
+          if (match) {
+            card.style.opacity = '1';
+            card.style.transform = '';
+            card.style.display = '';
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => { if (card.style.opacity === '0') card.style.display = 'none'; }, 300);
+          }
+        });
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Newsletter subscribe
+    document.querySelector('.newsletter-btn').addEventListener('click', () => {
+      const input = document.querySelector('.newsletter-input');
+      if (input.value.includes('@')) {
+        input.value = '';
+        input.placeholder = '✓ You\'re subscribed!';
+        input.style.color = 'var(--yellow)';
+        setTimeout(() => {
+          input.placeholder = 'Enter your email address…';
+          input.style.color = '';
+        }, 3000);
+      } else {
+        input.style.borderColor = '#ff4444';
+        input.placeholder = 'Please enter a valid email';
+        setTimeout(() => { input.style.borderColor = ''; input.placeholder = 'Enter your email address…'; }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>

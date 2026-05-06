@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us – Rapido</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --yellow: #FFD700;
+      --yellow-dark: #e6c200;
+      --yellow-light: #fff7cc;
+      --black: #000000;
+      --black-soft: #111111;
+      --black-card: #181818;
+      --white: #FFFFFF;
+      --gray: #888;
+      --gray-light: #f4f4f4;
+      --radius: 14px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR PLACEHOLDER ── */
+    #navbar-placeholder { min-height: 64px; } nav.navbar { position: sticky; top: 0; z-index: 1000; background: var(--black); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 64px; box-shadow: 0 2px 20px rgba(255,215,0,.15); }
+    nav.navbar .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: var(--yellow); letter-spacing: -1px;
+    }
+    nav.navbar .logo span { color: var(--white); }
+    nav.navbar ul {
+      list-style: none; display: flex; gap: 2rem;
+    }
+    nav.navbar ul a {
+      color: var(--white); text-decoration: none;
+      font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    nav.navbar ul a:hover { color: var(--yellow); }
+    nav.navbar .nav-cta {
+      background: var(--yellow); color: var(--black);
+      border: none; padding: .5rem 1.4rem;
+      border-radius: 50px; font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      cursor: pointer; font-size: .9rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    nav.navbar .nav-cta:hover { transform: scale(1.04); box-shadow: 0 4px 14px rgba(255,215,0,.4); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: var(--black);
+      min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      padding: 80px 5%;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(255,215,0,.13) 0%, transparent 70%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(255,215,0,.03) 40px,
+          rgba(255,215,0,.03) 41px
+        );
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: .07;
+      background-image: linear-gradient(var(--yellow) 1px, transparent 1px),
+        linear-gradient(90deg, var(--yellow) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; text-align: center; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: .75rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: .3rem 1rem; border-radius: 50px;
+      margin-bottom: 1.2rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800; color: var(--white);
+      line-height: 1.05;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero h1 em { color: var(--yellow); font-style: normal; }
+    .hero p {
+      color: rgba(255,255,255,.65);
+      font-size: 1.1rem; margin-top: 1rem;
+      max-width: 480px; margin-inline: auto;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-deco {
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,215,0,.15);
+      top: -80px; right: -80px;
+      animation: spin 18s linear infinite;
+    }
+    .hero-deco::before {
+      content: '';
+      position: absolute; inset: 30px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,215,0,.2);
+    }
+
+    /* ── CONTACT SECTION ── */
+    .contact-section {
+      padding: 80px 5%;
+      background: var(--gray-light);
+    }
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: .75rem;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--yellow-dark);
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; color: var(--black);
+      margin-bottom: 2.5rem;
+      line-height: 1.1;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    /* Form */
+    .contact-form-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: .82rem;
+      font-weight: 600; color: var(--black);
+      margin-bottom: .4rem; letter-spacing: .3px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--gray-light);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      color: var(--black);
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--yellow);
+      background: var(--white);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .submit-btn {
+      width: 100%;
+      background: var(--yellow);
+      color: var(--black);
+      border: 2px solid var(--yellow);
+      border-radius: 10px;
+      padding: .9rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s, box-shadow .2s, transform .15s;
+      margin-top: .5rem;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .submit-btn:hover {
+      background: var(--black);
+      color: var(--yellow);
+      box-shadow: 0 6px 24px rgba(0,0,0,.25);
+      transform: translateY(-2px);
+    }
+    .submit-btn i { transition: transform .2s; }
+    .submit-btn:hover i { transform: translateX(4px); }
+
+    /* Success */
+    .success-message {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      animation: popIn .5s ease;
+    }
+    .success-message.show { display: flex; }
+    .success-icon {
+      width: 80px; height: 80px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      animation: bounce .6s ease;
+    }
+    .success-message h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 800; margin-bottom: .5rem;
+    }
+    .success-message p { color: var(--gray); font-size: .95rem; }
+    .success-ticket {
+      background: var(--yellow-light);
+      border: 2px dashed var(--yellow-dark);
+      border-radius: 10px;
+      padding: .75rem 1.5rem;
+      margin-top: 1rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    /* Contact Info */
+    .contact-info-card {
+      background: var(--black);
+      border-radius: 20px;
+      padding: 2.5rem;
+      color: var(--white);
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .contact-info-card .ci-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--yellow);
+      margin-bottom: .5rem;
+    }
+    .ci-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .ci-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(255,215,0,.12);
+      border: 1px solid rgba(255,215,0,.25);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--yellow); font-size: 1rem;
+    }
+    .ci-text strong { display: block; font-size: .85rem; color: rgba(255,255,255,.5); margin-bottom: .2rem; }
+    .ci-text span { font-size: .95rem; color: var(--white); }
+
+    .hours-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .5rem;
+    }
+    .hours-item {
+      background: rgba(255,215,0,.07);
+      border-radius: 8px;
+      padding: .6rem .9rem;
+      font-size: .82rem;
+    }
+    .hours-item strong { color: var(--yellow); display: block; font-size: .78rem; }
+
+    .social-row {
+      display: flex; gap: .75rem; flex-wrap: wrap;
+    }
+    .social-btn {
+      width: 42px; height: 42px;
+      background: rgba(255,215,0,.1);
+      border: 1px solid rgba(255,215,0,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--yellow); font-size: 1rem;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .social-btn:hover {
+      background: var(--yellow);
+      color: var(--black);
+      transform: translateY(-3px);
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,.1);
+    }
+
+    /* ── TRACK QUERY ── */
+    .track-section {
+      background: var(--black-soft);
+      padding: 50px 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .track-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--white); margin-bottom: .5rem;
+    }
+    .track-section p { color: rgba(255,255,255,.5); font-size: .9rem; margin-bottom: 1.5rem; }
+    .track-form {
+      display: flex; gap: .75rem;
+      max-width: 500px; width: 100%;
+    }
+    .track-form input {
+      flex: 1;
+      background: rgba(255,255,255,.08);
+      border: 2px solid rgba(255,215,0,.3);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .track-form input::placeholder { color: rgba(255,255,255,.35); }
+    .track-form input:focus { border-color: var(--yellow); }
+    .track-form button {
+      background: var(--yellow);
+      border: none; border-radius: 10px;
+      padding: .75rem 1.3rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: .9rem;
+      color: var(--black); cursor: pointer;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .track-form button:hover { background: var(--yellow-dark); transform: scale(1.03); }
+    .track-result {
+      margin-top: 1rem;
+      font-size: .9rem; color: var(--yellow);
+      min-height: 1.2rem;
+      font-weight: 500;
+    }
+
+    /* ── QUICK HELP CARDS ── */
+    .help-section {
+      padding: 80px 5%;
+      background: var(--white);
+      text-align: center;
+    }
+    .help-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    .help-card {
+      background: var(--white);
+      border: 2px solid var(--gray-light);
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      cursor: pointer;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      position: relative; overflow: hidden;
+    }
+    .help-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--yellow);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform .3s ease;
+      z-index: 0; border-radius: inherit;
+    }
+    .help-card:hover::before { transform: scaleY(1); }
+    .help-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(255,215,0,.3); border-color: var(--yellow); }
+    .help-card > * { position: relative; z-index: 1; }
+    .help-card:hover .hc-icon,
+    .help-card:hover .hc-title,
+    .help-card:hover .hc-text { color: var(--black); }
+    .hc-icon {
+      font-size: 2.2rem; margin-bottom: 1rem;
+      color: var(--yellow); transition: color .3s;
+    }
+    .hc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      margin-bottom: .5rem;
+      transition: color .3s;
+    }
+    .hc-text {
+      font-size: .82rem; color: var(--gray);
+      line-height: 1.5; transition: color .3s;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      padding: 80px 5%;
+      background: var(--gray-light);
+    }
+    .faq-inner {
+      max-width: 700px; margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--white);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600; font-size: .95rem;
+      transition: background .2s;
+    }
+    .faq-question:hover { background: var(--yellow-light); }
+    .faq-question.active { background: var(--yellow); }
+    .faq-question .fq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .75rem; flex-shrink: 0;
+      transition: transform .3s;
+    }
+    .faq-question.active .fq-icon { transform: rotate(45deg); background: var(--black); color: var(--yellow); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s ease, padding .3s ease;
+      font-size: .9rem; color: #444; line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .faq-answer.open { max-height: 300px; padding: 1rem 1.5rem 1.2rem; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--yellow);
+      padding: 60px 5%;
+      display: flex;
+      align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .cta-left h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--black);
+      line-height: 1.2;
+    }
+    .cta-left p { color: rgba(0,0,0,.6); margin-top: .4rem; }
+    .cta-btn {
+      background: var(--black);
+      color: var(--yellow);
+      border: none; border-radius: 50px;
+      padding: 1rem 2.5rem;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+
+    /* ── MAP ── */
+
+    .map-section {
+      padding: 80px 5%;
+      background: var(--white);
+    }
+    .map-wrapper {
+      max-width: 1000px; margin: 0 auto;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .map-wrapper iframe {
+      width: 100%; height: 400px;
+      border: none; display: block;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* ── SOCIAL PROOF ── */
+    .proof-section {
+      background: var(--black);
+      padding: 50px 5%;
+      display: flex;
+      align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap; text-align: center;
+    }
+    .proof-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: .4rem;
+    }
+    .proof-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      color: var(--yellow);
+    }
+    .proof-stars { font-size: 1.3rem; }
+    .proof-label { color: rgba(255,255,255,.55); font-size: .88rem; }
+    .proof-divider {
+      width: 1px; height: 60px;
+      background: rgba(255,255,255,.1);
+    }
+
+    /* ── LIVE CHAT ── */
+    .live-chat {
+      position: fixed; bottom: 2rem; right: 2rem;
+      z-index: 999;
+    }
+    .chat-btn {
+      width: 60px; height: 60px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; color: var(--black);
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(255,215,0,.5);
+      transition: transform .2s, box-shadow .2s;
+      border: none;
+      animation: pulse 2.5s ease infinite;
+    }
+    .chat-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(255,215,0,.6);
+      animation: none;
+    }
+    .chat-tooltip {
+      position: absolute; bottom: 72px; right: 0;
+      background: var(--black); color: var(--white);
+      font-size: .8rem; font-weight: 600;
+      padding: .4rem .9rem; border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity .2s, transform .2s;
+    }
+    .chat-btn:hover + .chat-tooltip,
+    .live-chat:hover .chat-tooltip { opacity: 1; transform: translateY(0); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 50px 5% 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      max-width: 1100px; margin: 0 auto 2rem;
+    }
+    .footer-brand .logo-f {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem;
+      color: var(--yellow); margin-bottom: .75rem;
+    }
+    .footer-brand p { color: rgba(255,255,255,.45); font-size: .85rem; line-height: 1.6; }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: .82rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,.4); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col ul a {
+      color: rgba(255,255,255,.7); text-decoration: none;
+      font-size: .88rem; transition: color .2s;
+    }
+    .footer-col ul a:hover { color: var(--yellow); }
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      font-size: .8rem; color: rgba(255,255,255,.3);
+    }
+    .footer-bottom a { color: var(--yellow); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(255,215,0,.5); }
+      50% { box-shadow: 0 6px 40px rgba(255,215,0,.8); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(.8); }
+      70% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.2); }
+      70% { transform: scale(.95); }
+    }
+
+    .fade-in {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .help-cards { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .proof-divider { display: none; }
+    }
+    @media (max-width: 600px) {
+      .help-cards { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .cta-banner { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+      .track-form { flex-direction: column; }
+      nav.navbar ul { display: none; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- HERO -->
+ <div id="navbar-placeholder"></div>
+<section class="hero">
+<div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+      <span class="hero-tag">⚡ Support &amp; Help Center</span>
+    <h1>Get in <em>Touch</em></h1>
+    <p>We're here to make your ride smooth and hassle-free — reach us any time, any day.</p>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">Contact Us</p>
+    <h2 class="section-title">Send Us a Message</h2>
+  </div>
+  <div class="contact-grid fade-in">
+
+    <!-- LEFT: FORM -->
+    <div class="contact-form-card">
+      <div id="form-wrap">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Rahul Sharma" id="inp-name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210" id="inp-phone"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="rahul@email.com" id="inp-email"/>
+        </div>
+        <div class="form-group">
+          <label>Query Type</label>
+          <select id="inp-type">
+            <option value="">Select a category</option>
+            <option>Booking Issue</option>
+            <option>Payment Problem</option>
+            <option>Driver Complaint</option>
+            <option>Account Help</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Describe your issue or query in detail..." id="inp-msg"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">
+          Send Message <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      <div class="success-message" id="success-msg">
+        <div class="success-icon">✓</div>
+        <h3>Message Sent Successfully!</h3>
+        <p>Our team will get back to you within 24 hours via your email.</p>
+        <div class="success-ticket" id="ticket-id">Ticket: #RPD-000000</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div class="contact-info-card fade-in">
+      <div class="ci-title">Contact Information</div>
+
+      <div class="ci-item">
+        <div class="ci-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="ci-text">
+          <strong>Customer Support</strong>
+          <span>+91 80-4680-6800</span>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+        <div class="ci-text">
+          <strong>Email Us</strong>
+          <span>support@rapido.bike</span>
+        </div>
+      </div>
+      <div class="ci-item">
+        <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="ci-text">
+          <strong>Head Office</strong>
+          <span>Koramangala, Bangalore – 560 095</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Working Hours</div>
+        <div class="hours-grid">
+          <div class="hours-item"><strong>Mon – Fri</strong>8 AM – 10 PM</div>
+          <div class="hours-item"><strong>Sat – Sun</strong>9 AM – 8 PM</div>
+          <div class="hours-item"><strong>App Support</strong>24 × 7</div>
+          <div class="hours-item"><strong>Emergency</strong>Always On</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Follow Us</div>
+        <div class="social-row">
+          <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK YOUR QUERY -->
+<section class="track-section">
+  <h2>🔍 Track Your Query</h2>
+  <p>Already submitted a complaint? Enter your ticket number to check status.</p>
+  <div class="track-form">
+    <input type="text" placeholder="Enter Ticket ID (e.g. RPD-123456)" id="track-input"/>
+    <button onclick="trackTicket()"><i class="fas fa-search"></i> Track</button>
+  </div>
+  <div class="track-result" id="track-result"></div>
+</section>
+
+<!-- QUICK HELP CARDS -->
+<section class="help-section">
+  <p class="section-label">Quick Help</p>
+  <h2 class="section-title">What do you need help with?</h2>
+  <div class="help-cards fade-in">
+    <div class="help-card" onclick="prefillForm('Booking Issue')">
+      <div class="hc-icon"><i class="fas fa-motorcycle"></i></div>
+      <div class="hc-title">Booking Issue</div>
+      <div class="hc-text">Trouble with your ride booking, cancellation, or scheduling? We've got you.</div>
+    </div>
+    <div class="help-card" onclick="prefillForm('Payment Problem')">
+      <div class="hc-icon"><i class="fas fa-wallet"></i></div>
+      <div class="hc-title">Payment Problem</div>
+      <div class="hc-text">Refunds, incorrect charges, wallet issues — our finance team is ready.</div>
+    </div>
+    <div class="help-card" onclick="prefillForm('Driver Complaint')">
+      <div class="hc-icon"><i class="fas fa-user-shield"></i></div>
+      <div class="hc-title">Driver Complaint</div>
+      <div class="hc-text">Report safety concerns, unprofessional conduct, or route deviations.</div>
+    </div>
+    <div class="help-card" onclick="prefillForm('Account Help')">
+      <div class="hc-icon"><i class="fas fa-user-cog"></i></div>
+      <div class="hc-title">Account Help</div>
+      <div class="hc-text">Login issues, profile updates, referral codes and more.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <p class="section-label" style="text-align:center">FAQ</p>
+    <h2 class="section-title" style="text-align:center;margin-bottom:2rem">Frequently Asked Questions</h2>
+
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How do I cancel my  ride?
+        <div class="fq-icon"><i class="fas fa-plus"></i></div>
+      </div>
+      <div class="faq-answer">Open the this app, go to "My Rides", select the active ride, and tap "Cancel Ride". Cancellations are free within 2 minutes of booking. After that, a small fee may apply based on your city.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        When will I receive my refund?
+        <div class="fq-icon"><i class="fas fa-plus"></i></div>
+      </div>
+      <div class="faq-answer">Wallet refunds are processed within 24 hours. Bank account and UPI refunds typically take 5-7 working days depending on your bank. If you haven't received it after 7 days, please contact our support team.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How do I report a lost item?
+        <div class="fq-icon"><i class="fas fa-plus"></i></div>
+      </div>
+      <div class="faq-answer">Go to "My Rides" in the app, select the relevant trip, and use the "Report Lost Item" option. Our team will connect you with the driver. Alternatively, you can write to us at support@rapido.bike with your trip details.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        Is this site available in my city?
+        <div class="fq-icon"><i class="fas fa-plus"></i></div>
+      </div>
+      <div class="faq-answer">GirlsRide currently operates in 100+ cities across India including Bangalore, Hyderabad, Delhi, Mumbai, Pune, Chennai, and more. Open the app to check real-time availability in your location.</div>
+    </div>
+    <div class="faq-item fade-in">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        How do I become a  captain (driver)?
+        <div class="fq-icon"><i class="fas fa-plus"></i></div>
+      </div>
+      <div class="faq-answer">Download the  Captain app, register with your details and documents (licence, Aadhar, vehicle RC), complete the onboarding process, and start earning. Requirements vary by city.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner fade-in">
+  <div class="cta-left">
+    <h2>Need a ride now?<br/>Book instantly!</h2>
+    <p>Fast, affordable, and safe bike taxis at your fingertips.</p>
+  </div>
+  <button class="cta-btn">🏍️ Book a GirlsRide Now</button>
+</section>
+
+<!-- GOOGLE MAP -->
+<section class="map-section">
+  <p class="section-label" style="text-align:center">Find Us</p>
+  <h2 class="section-title" style="text-align:center;margin-bottom:2rem">
+    Our Head Office
+  </h2>
+
+  <div class="map-wrapper fade-in">
+    <iframe
+       src="https://www.google.com/maps?q=VVIT+Guntur&output=embed"
+      allowfullscreen=""
+      loading="lazy"
+      title="Location"
+      style="width: 100%; height: 400px; border: none;">
+    </iframe>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="proof-item">
+    <div class="proof-stars">⭐⭐⭐⭐⭐</div>
+    <div class="proof-number">4.8</div>
+    <div class="proof-label">Average App Rating</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">
+    <div class="proof-number">1M+</div>
+    <div class="proof-label">Trusted Riders</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">
+    <div class="proof-number">100+</div>
+    <div class="proof-label">Cities Covered</div>
+  </div>
+  <div class="proof-divider"></div>
+  <div class="proof-item">
+    <div class="proof-number">24/7</div>
+    <div class="proof-label">Support Available</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+     <div class="logo-f">
+  <a href="book.html"><span>GirlsRide</span></a>
+</div>
+      <p>India's fastest and most affordable bike taxi service. Your safety is our top priority on every ride.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Bike Taxi</a></li>
+        <li><a href="#">Auto Rides</a></li>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Safety</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Roppen Transportation Services Pvt. Ltd. All rights reserved.</span>
+    <a href="#">Made with ❤️ in India</a>
+  </div>
+</footer>
+
+<!-- LIVE CHAT -->
+<div class="live-chat">
+  <button class="chat-btn" title="Live Chat"><i class="fas fa-comment-dots"></i></button>
+  <div class="chat-tooltip">Live Chat Support</div>
+</div>
+
+<script type="module">
+  emailjs.init("s39f945QTNfCuFFxJ");
+  // 🔥 IMPORT FIREBASE
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } 
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // 🔥 YOUR FIREBASE CONFIG (change this)
+  const firebaseConfig = {
+  apiKey: "AIzaSyC_wDvkQHALNahFKT05zBNHdHNms4ddH54",
+  authDomain: "girlsride-bbdcb.firebaseapp.com",
+  projectId: "girlsride-bbdcb",
+  storageBucket: "girlsride-bbdcb.firebasestorage.app",
+  messagingSenderId: "368019274991",
+  appId: "1:368019274991:web:bb21d459f6444ea04c6f1a",
+  measurementId: "G-C1N1G1GQSN"
+};
+
+  // 🔥 INIT
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ── NAVBAR LOAD ──
+  // ✅ NAVBAR DIRECT LOAD (NO ERROR)
+document.getElementById('navbar-placeholder').innerHTML = `
+  <nav class="navbar">
+    <div class="logo">Girls<span>Ride</span></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="vehicles.html">Vehicles</a></li>
+      <li><a href="booking.html">Blog</a></li>
+      <li><a href="history.html">History</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="nav-cta">Book Now</button>
+  </nav>
+`;
+
+  // ── SCROLL ANIMATION ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── FAQ ──
+  window.toggleFaq = function(el) {
+    const ans = el.nextElementSibling;
+    const isOpen = ans.classList.contains('open');
+
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('active'));
+
+    if (!isOpen) {
+      ans.classList.add('open');
+      el.classList.add('active');
+    }
+  };
+
+  // ── PREFILL ──
+  window.prefillForm = function(type) {
+    document.getElementById('inp-type').value = type;
+    document.querySelector('.contact-section').scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  };
+
+  // ── SUBMIT FORM (🔥 FIRESTORE SAVE) ──
+  window.submitForm = async function() {
+    const name = document.getElementById('inp-name').value.trim();
+    const phone = document.getElementById('inp-phone').value.trim();
+    const email = document.getElementById('inp-email').value.trim();
+    const type = document.getElementById('inp-type').value;
+    const message = document.getElementById('inp-msg').value.trim();
+
+    if (!name || !email) {
+      alert('Please fill name & email');
+      return;
+    }
+
+    const ticketNum = 'RPD-' + Math.floor(100000 + Math.random() * 900000);
+
+    try {
+      // 🔥 SAVE DATA
+      await addDoc(collection(db, "contactMessages"), {
+  name,
+  phone,
+  email,
+  queryType: type,
+  message,
+  ticketId: ticketNum,
+  createdAt: serverTimestamp()
+});
+
+// 🔥 EMAIL SEND IKADA
+emailjs.send("service_ah0begd", "template_pf91kpd", {
+  user_name: name,
+  user_phone: phone,
+  user_email: email,
+  user_message: message,
+  ticket_id: ticketNum
+});
+      // SUCCESS UI
+      document.getElementById('ticket-id').textContent = 'Ticket: #' + ticketNum;
+      document.getElementById('form-wrap').style.display = 'none';
+      document.getElementById('success-msg').classList.add('show');
+
+    } catch (err) {
+      console.error(err);
+      alert("Error saving data");
+    }
+  };
+
+  // ── TRACK ──
+  const statuses = [
+    'Under Review',
+    'In Progress',
+    'Resolved',
+    'Waiting for Response'
+  ];
+
+  window.trackTicket = function() {
+    const val = document.getElementById('track-input').value.trim();
+    const res = document.getElementById('track-result');
+
+    if (!val) {
+      res.textContent = "Enter Ticket ID";
+      return;
+    }
+
+    res.textContent = "Checking...";
+
+    setTimeout(() => {
+      const s = statuses[Math.floor(Math.random() * statuses.length)];
+      res.textContent = val + " → " + s;
+    }, 800);
+  };
+
+</script>
+</body>
+</html>

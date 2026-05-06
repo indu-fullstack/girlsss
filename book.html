@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GirlsRide — Campus Ride Booking</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0a0a0a;
+  --black2:#111111;
+  --black3:#1a1a1a;
+  --yellow:#FFD700;
+  --yellow2:#FFC107;
+  --yellow-dim:rgba(255,215,0,0.12);
+  --yellow-glow:rgba(255,215,0,0.35);
+  --white:#ffffff;
+  --gray:#b0b0b0;
+  --gray2:#6b6b6b;
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.08);
+  --radius:14px;
+  --radius-sm:8px;
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--black2);}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:3px;}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5%;
+  height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,10,10,0.7);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+  transition:var(--transition);
+}
+nav.scrolled{background:rgba(10,10,10,0.95);}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;font-weight:800;
+  letter-spacing:-0.5px;
+  text-decoration:none;
+}
+.nav-logo span.girls{color:var(--yellow);}
+.nav-logo span.ride{color:var(--white);}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--gray);
+  text-decoration:none;font-size:0.9rem;font-weight:500;
+  letter-spacing:0.3px;
+  transition:var(--transition);
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:2px;background:var(--yellow);
+  transform:scaleX(0);transition:var(--transition);
+  border-radius:1px;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-links a.active{color:var(--white);}
+.nav-cta{
+  background:var(--yellow);color:var(--black);
+  padding:0.45rem 1.2rem;border-radius:50px;
+  font-weight:600;font-size:0.85rem;
+  text-decoration:none;
+  transition:var(--transition);
+}
+.nav-cta:hover{background:#fff;transform:translateY(-1px);}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--white);border-radius:1px;
+  transition:var(--transition);
+}
+.mobile-menu{
+  display:none;position:fixed;
+  top:70px;left:0;right:0;bottom:0;z-index:999;
+  background:rgba(10,10,10,0.97);
+  backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:2.5rem;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  color:var(--white);text-decoration:none;
+  font-family:'Syne',sans-serif;
+  font-size:2rem;font-weight:700;
+  transition:var(--transition);
+}
+.mobile-menu a:hover{color:var(--yellow);}
+
+/* HERO BANNER */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
+  padding:100px 5% 60px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 30%, rgba(255,215,0,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow-dim);border:1px solid rgba(255,215,0,0.3);
+  color:var(--yellow);padding:0.4rem 1rem;border-radius:50px;
+  font-size:0.8rem;font-weight:500;letter-spacing:0.5px;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.6s ease both;
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--yellow);border-radius:50%;animation:pulse 1.5s infinite;}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:800;line-height:1.1;
+  letter-spacing:-1px;
+  margin-bottom:1rem;
+  animation:fadeUp 0.6s 0.1s ease both;
+}
+.hero h1 .accent{color:var(--yellow);}
+.hero p{
+  font-size:1.1rem;color:var(--gray);
+  max-width:540px;margin:0 auto 2.5rem;
+  animation:fadeUp 0.6s 0.2s ease both;
+}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp 0.6s 0.3s ease both;
+}
+.btn-primary{
+  background:var(--yellow);color:var(--black);
+  padding:0.85rem 2rem;border-radius:50px;
+  font-weight:700;font-size:0.95rem;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:var(--transition);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,215,0,0.3);}
+.btn-outline{
+  background:transparent;color:var(--white);
+  padding:0.85rem 2rem;border-radius:50px;
+  font-weight:600;font-size:0.95rem;
+  text-decoration:none;border:1px solid var(--glass-border);
+  cursor:pointer;transition:var(--transition);
+}
+.btn-outline:hover{border-color:var(--yellow);color:var(--yellow);}
+
+/* DATETIME BAR */
+.datetime-bar{
+  background:var(--yellow-dim);
+  border-top:1px solid rgba(255,215,0,0.15);
+  border-bottom:1px solid rgba(255,215,0,0.15);
+  padding:0.6rem 5%;
+  display:flex;align-items:center;justify-content:center;gap:2rem;
+  font-size:0.85rem;color:var(--yellow);
+  font-weight:500;letter-spacing:0.3px;flex-wrap:wrap;
+}
+.datetime-bar span{display:flex;align-items:center;gap:6px;}
+
+/* MAIN CONTENT */
+main{padding:60px 5%;max-width:1200px;margin:0 auto;}
+
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  font-weight:700;margin-bottom:0.5rem;
+}
+.section-sub{color:var(--gray);margin-bottom:2.5rem;font-size:0.95rem;}
+
+/* ROUTE PREVIEW */
+.route-preview{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:1.5rem 2rem;
+  margin-bottom:2.5rem;
+  display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;
+}
+.route-point{
+  display:flex;align-items:center;gap:10px;
+  flex:1;min-width:140px;
+}
+.route-dot{
+  width:12px;height:12px;border-radius:50%;flex-shrink:0;
+}
+.route-dot.from{background:var(--yellow);}
+.route-dot.to{background:#fff;}
+.route-label{font-size:0.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:2px;}
+.route-value{font-weight:600;font-size:1rem;color:var(--white);}
+.route-arrow{
+  font-size:1.5rem;color:var(--yellow);
+  flex-shrink:0;
+}
+.price-box{
+  margin-left:auto;
+  background:var(--yellow-dim);
+  border:1px solid rgba(255,215,0,0.25);
+  border-radius:var(--radius-sm);
+  padding:0.6rem 1.2rem;text-align:center;
+}
+.price-box .price-label{font-size:0.72rem;color:var(--yellow);text-transform:uppercase;letter-spacing:0.8px;}
+.price-box .price-val{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--yellow);}
+
+/* FORM CARD */
+.form-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius);
+  padding:2.5rem;
+  position:relative;overflow:hidden;
+}
+.form-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--yellow),transparent);
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+}
+.form-group{position:relative;}
+.form-group.full{grid-column:1/-1;}
+.floating-label{
+  position:absolute;
+  top:50%;left:14px;
+  transform:translateY(-50%);
+  color:var(--gray2);
+  font-size:0.9rem;
+  pointer-events:none;
+  transition:var(--transition);
+  background:var(--black2);
+  padding:0 4px;
+  border-radius:3px;
+}
+.form-group.select-group .floating-label,
+.form-group.has-value .floating-label,
+.form-group.focused .floating-label{
+  top:0;font-size:0.72rem;color:var(--yellow);
+}
+.form-group textarea~.floating-label{top:18px;transform:none;}
+.form-group.focused textarea~.floating-label,
+.form-group.has-value textarea~.floating-label{top:-9px;}
+input,select,textarea{
+  width:100%;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm);
+  color:var(--white);
+  padding:14px 14px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;
+  outline:none;
+  transition:var(--transition);
+  appearance:none;
+  -webkit-appearance:none;
+}
+textarea{resize:none;min-height:80px;}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--yellow);
+  background:rgba(255,215,0,0.05);
+  box-shadow:0 0 0 3px var(--yellow-dim);
+}
+input.error,select.error{border-color:#ff4d4d;box-shadow:0 0 0 3px rgba(255,77,77,0.12);}
+input.success,select.success{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,0.1);}
+.error-msg{
+  color:#ff6b6b;font-size:0.75rem;
+  margin-top:5px;display:none;
+  padding-left:4px;
+}
+.error-msg.show{display:block;}
+select option{background:var(--black2);color:var(--white);}
+.select-wrapper{position:relative;}
+.select-wrapper::after{
+  content:'▾';position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--gray);pointer-events:none;font-size:1rem;
+}
+
+/* FIELD ICONS */
+.field-icon{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  font-size:0.9rem;display:none;
+}
+.field-icon.check{color:#22c55e;}
+.field-icon.cross{color:#ff4d4d;}
+.field-icon.show{display:block;}
+
+/* FORM FOOTER */
+.form-footer{
+  margin-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.submit-btn{
+  background:var(--yellow);color:var(--black);
+  padding:1rem 2.5rem;border-radius:50px;
+  font-family:'Syne',sans-serif;
+  font-weight:700;font-size:1rem;
+  border:none;cursor:pointer;
+  transition:var(--transition);
+  display:inline-flex;align-items:center;gap:10px;
+  letter-spacing:0.3px;
+  min-width:200px;justify-content:center;
+}
+.submit-btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,215,0,0.25);}
+.submit-btn:active{transform:scale(0.98);}
+.submit-btn.loading{pointer-events:none;opacity:0.8;}
+.spinner{
+  width:18px;height:18px;
+  border:2px solid rgba(0,0,0,0.2);
+  border-top-color:var(--black);
+  border-radius:50%;
+  animation:spin 0.7s linear infinite;
+  display:none;
+}
+.submit-btn.loading .spinner{display:block;}
+.submit-btn.loading .btn-text{display:none;}
+.terms-note{color:var(--gray2);font-size:0.8rem;}
+.terms-note a{color:var(--yellow);text-decoration:none;}
+
+/* SUCCESS POPUP */
+.overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:var(--transition);
+}
+.overlay.show{opacity:1;pointer-events:all;}
+.success-card{
+  background:var(--black2);
+  border:1px solid rgba(255,215,0,0.3);
+  border-radius:24px;
+  padding:3rem 2.5rem;
+  max-width:440px;width:90%;
+  text-align:center;
+  transform:scale(0.85) translateY(20px);
+  transition:0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;overflow:hidden;
+}
+.success-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--yellow),transparent);
+}
+.overlay.show .success-card{transform:scale(1) translateY(0);}
+.success-icon{
+  width:72px;height:72px;
+  background:var(--yellow-dim);border:2px solid rgba(255,215,0,0.4);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.5rem;
+  font-size:2rem;
+}
+.success-card h2{
+  font-family:'Syne',sans-serif;
+  font-size:1.5rem;font-weight:700;margin-bottom:0.5rem;
+}
+.success-card p{color:var(--gray);font-size:0.9rem;margin-bottom:1.5rem;}
+.booking-id-box{
+  background:var(--yellow-dim);border:1px solid rgba(255,215,0,0.25);
+  border-radius:var(--radius-sm);padding:0.8rem 1.2rem;
+  margin-bottom:1.5rem;
+}
+.booking-id-box .bid-label{font-size:0.72rem;color:var(--yellow);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;}
+.booking-id-box .bid-val{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--yellow);letter-spacing:2px;}
+.close-btn{
+  background:var(--yellow);color:var(--black);
+  border:none;border-radius:50px;
+  padding:0.8rem 2rem;font-weight:700;font-size:0.95rem;
+  cursor:pointer;transition:var(--transition);width:100%;
+}
+.close-btn:hover{background:#fff;}
+
+/* SOS BUTTON */
+.sos-btn{
+  position:fixed;bottom:30px;right:30px;z-index:900;
+  width:58px;height:58px;border-radius:50%;
+  background:#ff2d2d;
+  border:2px solid rgba(255,255,255,0.3);
+  color:#fff;font-family:'Syne',sans-serif;
+  font-weight:800;font-size:0.75rem;
+  letter-spacing:1px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(255,45,45,0.5);
+  transition:var(--transition);
+  animation:sosPulse 2s infinite;
+}
+.sos-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(255,45,45,0.7);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.4);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes sosPulse{
+  0%,100%{box-shadow:0 4px 20px rgba(255,45,45,0.5);}
+  50%{box-shadow:0 4px 35px rgba(255,45,45,0.9),0 0 0 8px rgba(255,45,45,0.15);}
+}
+@keyframes checkmark{from{stroke-dashoffset:40;}to{stroke-dashoffset:0;}}
+.fade-in{animation:fadeUp 0.5s ease both;}
+
+/* FEATURES STRIP */
+.features-strip{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;margin:3rem 0;
+}
+.feature-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:1.4rem;
+  transition:var(--transition);
+}
+.feature-card:hover{border-color:rgba(255,215,0,0.3);background:var(--yellow-dim);transform:translateY(-3px);}
+.feature-icon{font-size:1.5rem;margin-bottom:0.6rem;}
+.feature-title{font-family:'Syne',sans-serif;font-weight:600;font-size:0.95rem;margin-bottom:4px;}
+.feature-desc{font-size:0.8rem;color:var(--gray);}
+
+/* FOOTER */
+footer{
+  margin-top:5rem;
+  border-top:1px solid var(--glass-border);
+  padding:2rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+  color:var(--gray2);font-size:0.85rem;
+}
+footer a{color:var(--yellow);text-decoration:none;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .form-card{padding:1.5rem;}
+  .form-footer{flex-direction:column;align-items:stretch;}
+  .submit-btn{width:100%;}
+  .sos-btn{bottom:20px;right:20px;}
+}
+@media(max-width:480px){
+  .route-preview{flex-direction:column;gap:1rem;}
+  .price-box{margin-left:0;width:100%;}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo"><span class="girls">Girls</span><span class="ride">Ride</span></a>
+  <ul class="nav-links">
+    <li><a href="girlss.html">Home</a></li>
+    <li><a href="vehicles.html">Vehicles</a></li>
+    <li><a href="booking.html">Blog</a></li>
+    <li><a href="history.html">History</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="closeMobile()">Home</a>
+  <a href="#" onclick="closeMobile()">Vehicles</a>
+  <a href="#booking" onclick="closeMobile()">Booking</a>
+  <a href="#" onclick="closeMobile()">Blog</a>
+  <a href="#" onclick="closeMobile()">History</a>
+  <a href="#" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">
+    <span></span> Campus Ride Service — Women First
+  </div>
+  <h1>Your Safe Ride,<br><span class="accent">Your Rules</span></h1>
+  <p>Book secure, women-only campus rides in seconds. Fast, reliable, and built for college life.</p>
+  <div class="hero-actions">
+    <a href="#booking" class="btn-primary">Book a Ride &rarr;</a>
+   
+  </div>
+</section>
+
+<!-- DATETIME BAR -->
+<div class="datetime-bar">
+  <span>📅 <span id="liveDate">—</span></span>
+  <span>🕐 <span id="liveTime">—</span></span>
+  <span>📍 Campus Area Active</span>
+  <span>🟢 Rides Available</span>
+</div>
+
+<!-- MAIN -->
+<main>
+  <!-- FEATURES -->
+  <div class="features-strip">
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🛡️</div>
+      <div class="feature-title">Women-Only Drivers</div>
+      <div class="feature-desc">Every driver is verified and women-only for your safety.</div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Instant Booking</div>
+      <div class="feature-desc">Book your ride in under 60 seconds, anytime.</div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">📍</div>
+      <div class="feature-title">Live Tracking</div>
+      <div class="feature-desc">Track your ride in real time, share with your trusted contacts.</div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">SOS Alert</div>
+      <div class="feature-desc">One tap SOS sends your location to campus security instantly.</div>
+    </div>
+  </div>
+
+  <!-- BOOKING FORM -->
+  <section id="booking">
+    <div class="section-title">Book Your Ride</div>
+    <div class="section-sub">Fill in your details and we'll get you moving in minutes.</div>
+
+    <!-- ROUTE PREVIEW -->
+    <div class="route-preview" id="routePreview">
+      <div class="route-point">
+        <div class="route-dot from"></div>
+        <div>
+          <div class="route-label">From</div>
+          <div class="route-value" id="previewFrom">Enter source</div>
+        </div>
+      </div>
+      <div class="route-arrow">→</div>
+      <div class="route-point">
+        <div class="route-dot to"></div>
+        <div>
+          <div class="route-label">To</div>
+          <div class="route-value" id="previewTo">Enter destination</div>
+        </div>
+      </div>
+      <div class="price-box">
+        <div class="price-label">Est. Fare</div>
+        <div class="price-val" id="estimatedPrice">₹ —</div>
+      </div>
+    </div>
+
+    <form class="form-card" id="bookingForm" novalidate>
+      <div class="form-grid">
+
+        <!-- Student Name -->
+        <div class="form-group" id="grp-name">
+          <input type="text" id="studentName" autocomplete="name" placeholder=" "/>
+          <label class="floating-label" for="studentName">Student Name</label>
+          <span class="field-icon check" id="icon-name">✓</span>
+          <div class="error-msg" id="err-name">Please enter your full name.</div>
+        </div>
+
+        <!-- Student ID -->
+        <div class="form-group" id="grp-id">
+          <input type="text" id="studentId" placeholder=" "/>
+          <label class="floating-label" for="studentId">Student ID</label>
+          <span class="field-icon check" id="icon-id">✓</span>
+          <div class="error-msg" id="err-id">Please enter a valid Student ID.</div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group" id="grp-email">
+          <input type="email" id="studentEmail" autocomplete="email" placeholder=" "/>
+          <label class="floating-label" for="studentEmail">Student Email</label>
+          <span class="field-icon check" id="icon-email">✓</span>
+          <div class="error-msg" id="err-email">Please enter a valid email address.</div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group" id="grp-phone">
+          <input type="tel" id="studentPhone" autocomplete="tel" placeholder=" " maxlength="10"/>
+          <label class="floating-label" for="studentPhone">Phone Number</label>
+          <span class="field-icon check" id="icon-phone">✓</span>
+          <div class="error-msg" id="err-phone">Enter a valid 10-digit phone number.</div>
+        </div>
+
+        <!-- DOB -->
+        <div class="form-group has-value" id="grp-dob">
+          <input type="date" id="dob"/>
+          <label class="floating-label" for="dob">Date of Birth</label>
+          <div class="error-msg" id="err-dob">Please select your date of birth.</div>
+        </div>
+
+        <!-- Year -->
+        <div class="form-group select-group" id="grp-year">
+          <div class="select-wrapper">
+            <select id="year">
+              <option value="" disabled selected></option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+          <label class="floating-label" for="year">Year</label>
+          <div class="error-msg" id="err-year">Please select your year.</div>
+        </div>
+
+        <!-- Branch -->
+        <div class="form-group select-group" id="grp-branch">
+          <div class="select-wrapper">
+            <select id="branch">
+              <option value="" disabled selected></option>
+              <option>CSE</option><option>ECE</option><option>IT</option>
+              <option>EEE</option><option>MECH</option><option>CIVIL</option>
+              <option>AIDS</option><option>AIML</option>
+            </select>
+          </div>
+          <label class="floating-label" for="branch">Branch</label>
+          <div class="error-msg" id="err-branch">Please select your branch.</div>
+        </div>
+
+        <!-- Room Number -->
+        <div class="form-group" id="grp-room">
+          <input type="text" id="roomNumber" placeholder=" "/>
+          <label class="floating-label" for="roomNumber">Room Number</label>
+          <span class="field-icon check" id="icon-room">✓</span>
+          <div class="error-msg" id="err-room">Please enter your room number.</div>
+        </div>
+
+        <!-- Booking Date -->
+        <div class="form-group has-value" id="grp-bdate">
+          <input type="date" id="bookingDate"/>
+          <label class="floating-label" for="bookingDate">Booking Date</label>
+          <div class="error-msg" id="err-bdate">Please select a booking date.</div>
+        </div>
+
+        <!-- Booking Time -->
+        <div class="form-group has-value" id="grp-btime">
+          <input type="time" id="bookingTime"/>
+          <label class="floating-label" for="bookingTime">Booking Time</label>
+          <div class="error-msg" id="err-btime">Please select a booking time.</div>
+        </div>
+
+        <!-- From -->
+        <div class="form-group" id="grp-from">
+          <input type="text" id="fromLocation" placeholder=" "/>
+          <label class="floating-label" for="fromLocation">From Location (Source)</label>
+          <span class="field-icon check" id="icon-from">✓</span>
+          <div class="error-msg" id="err-from">Please enter the pickup location.</div>
+        </div>
+
+        <!-- To -->
+        <div class="form-group" id="grp-to">
+          <input type="text" id="toLocation" placeholder=" "/>
+          <label class="floating-label" for="toLocation">To Location (Destination)</label>
+          <span class="field-icon check" id="icon-to">✓</span>
+          <div class="error-msg" id="err-to">Please enter the destination.</div>
+        </div>
+
+      </div><!-- /grid -->
+
+      <div class="form-footer">
+        <div class="terms-note">By booking, you agree to our <a href="#">Terms & Safety Policy</a>.</div>
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <div class="spinner" id="spinner"></div>
+          <span class="btn-text">Book My Ride 🚀</span>
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- SUCCESS OVERLAY -->
+<div class="overlay" id="overlay">
+  <div class="success-card">
+    <div class="success-icon">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="17" stroke="#FFD700" stroke-width="2"/>
+        <path d="M10 18l6 6 10-12" stroke="#FFD700" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+          stroke-dasharray="40" stroke-dashoffset="40" id="checkPath"/>
+      </svg>
+    </div>
+    <h2>Ride Booked! 🚀</h2>
+    <p>Your ride has been confirmed. Our driver will reach your pickup point on time. Stay safe!</p>
+    <div class="booking-id-box">
+      <div class="bid-label">Booking ID</div>
+      <div class="bid-val" id="bookingIdDisplay">GR-000000</div>
+    </div>
+    <button class="close-btn" onclick="closeOverlay()">Done</button>
+  </div>
+</div>
+
+<!-- SOS BUTTON -->
+<button class="sos-btn" onclick="triggerSOS()" title="SOS Emergency Alert">SOS</button>
+
+<footer>
+  <span>© 2024 <a href="#">GirlsRide</a> — Campus Safety First</span>
+  <span>Made with ♥ for students</span>
+</footer>
+
+<!-- EMAILJS SCRIPT -->
+
+<script type="module">
+
+// 🔥 EMAILJS INIT
+emailjs.init("s39f945QTNfCuFFxJ");
+
+// 🔥 FIREBASE IMPORT
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } 
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// 🔥 FIREBASE CONFIG (YOURS ALREADY OK)
+const firebaseConfig = {
+  apiKey: "AIzaSyC_wDvkQHALNahFKT05zBNHdHNms4ddH54",
+  authDomain: "girlsride-bbdcb.firebaseapp.com",
+  projectId: "girlsride-bbdcb",
+  storageBucket: "girlsride-bbdcb.firebasestorage.app",
+  messagingSenderId: "368019274991",
+  appId: "1:368019274991:web:bb21d459f6444ea04c6f1a"
+};
+
+// 🔥 INIT
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// -------------------------------
+// 🔥 YOUR EXISTING CODE (UNCHANGED)
+// -------------------------------
+
+// ROUTE PREVIEW
+const fromInput=document.getElementById('fromLocation');
+const toInput=document.getElementById('toLocation');
+
+function updateRoute(){
+  const f=fromInput.value.trim();
+  const t=toInput.value.trim();
+
+  document.getElementById('previewFrom').textContent=f||'Enter source';
+  document.getElementById('previewTo').textContent=t||'Enter destination';
+
+  if(f&&t){
+    const price=Math.floor(Math.random()*30+20);
+    document.getElementById('estimatedPrice').textContent='₹ '+price;
+  }else{
+    document.getElementById('estimatedPrice').textContent='₹ —';
+  }
+}
+fromInput.addEventListener('input',updateRoute);
+toInput.addEventListener('input',updateRoute);
+
+// -------------------------------
+// 🔥 VALIDATION (YOUR SAME CODE)
+// -------------------------------
+const inputs = document.querySelectorAll("input, select, textarea");
+
+inputs.forEach(input => {
+  const group = input.parentElement;
+
+  input.addEventListener("focus", () => {
+    group.classList.add("focused");
+  });
+
+  input.addEventListener("blur", () => {
+    group.classList.remove("focused");
+
+    if (input.value.trim() !== "") {
+      group.classList.add("has-value");
+    } else {
+      group.classList.remove("has-value");
+    }
+  });
+
+  input.addEventListener("input", () => {
+    if (input.value.trim() !== "") {
+      group.classList.add("has-value");
+    } else {
+      group.classList.remove("has-value");
+    }
+  });
+});
+const rules={
+  studentName:{el:'studentName',check:v=>v.trim().length>=2},
+  studentId:{el:'studentId',check:v=>v.trim().length>=3},
+  studentEmail:{el:'studentEmail',check:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+  studentPhone:{el:'studentPhone',check:v=>/^\d{10}$/.test(v)},
+  dob:{el:'dob',check:v=>v!==''},
+  year:{el:'year',check:v=>v!==''},
+  branch:{el:'branch',check:v=>v!==''},
+  roomNumber:{el:'roomNumber',check:v=>v.trim().length>=1},
+  bookingDate:{el:'bookingDate',check:v=>v!==''},
+  bookingTime:{el:'bookingTime',check:v=>v!==''},
+  fromLocation:{el:'fromLocation',check:v=>v.trim().length>=2},
+  toLocation:{el:'toLocation',check:v=>v.trim().length>=2},
+};
+
+function validateAll(){
+  let valid=true;
+  Object.keys(rules).forEach(k=>{
+    const el=document.getElementById(rules[k].el);
+    if(!rules[k].check(el.value)){
+      el.classList.add('error');
+      valid=false;
+    } else {
+      el.classList.remove('error');
+    }
+  });
+  return valid;
+}
+
+// -------------------------------
+// 🔥 FORM SUBMIT (MAIN LOGIC)
+// -------------------------------
+
+document.getElementById('bookingForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  if(!validateAll()){
+    alert("Please fill all fields correctly");
+    return;
+  }
+
+  const bookingId = 'GR-' + Math.random().toString(36).substr(2,6).toUpperCase();
+
+  // 🔥 GET VALUES
+  const data = {
+    studentName: document.getElementById('studentName').value,
+    studentId: document.getElementById('studentId').value,
+    studentEmail: document.getElementById('studentEmail').value,
+    studentPhone: document.getElementById('studentPhone').value,
+    dob: document.getElementById('dob').value,
+    year: document.getElementById('year').value,
+    branch: document.getElementById('branch').value,
+    roomNumber: document.getElementById('roomNumber').value,
+    bookingDate: document.getElementById('bookingDate').value,
+    bookingTime: document.getElementById('bookingTime').value,
+    fromLocation: document.getElementById('fromLocation').value,
+    toLocation: document.getElementById('toLocation').value,
+    bookingId: bookingId,
+    createdAt: serverTimestamp()
+  };
+
+  try {
+
+    // 🔥 FIREBASE SAVE
+    await addDoc(collection(db, "bookings"), data);
+
+   await emailjs.send("service_ah0begd", "template_kg9q6zf", {
+  user_name: data.studentName,
+  user_phone: data.studentPhone,
+  user_email: data.studentEmail,
+
+  student_id: data.studentId,
+  dob: data.dob,
+  year: data.year,
+  branch: data.branch,
+  room_no: data.roomNumber,
+   
+  from_location: data.fromLocation,
+  to_location: data.toLocation,
+  booking_date: data.bookingDate,
+  booking_time: data.bookingTime,
+
+  ticket_id: bookingId
+});
+    // SUCCESS
+    alert("✅ Booking Success!\nBooking ID: " + bookingId);
+
+    document.getElementById('bookingForm').reset();
+
+  } catch(err){
+    console.error(err);
+    alert("❌ Error: " + err.message);
+  }
+
+});
+
+</script>
+</body>
+</html>
